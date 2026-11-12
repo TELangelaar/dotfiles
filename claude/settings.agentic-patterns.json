@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"{{AGENTIC_PATTERNS}}/hooks/npm-format-lint.mjs\"" },
+          { "type": "command", "command": "node \"{{AGENTIC_PATTERNS}}/hooks/dotnet-build-format.mjs\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"{{AGENTIC_PATTERNS}}/hooks/npm-format-lint.mjs\"", "timeout": 600 },
+          { "type": "command", "command": "node \"{{AGENTIC_PATTERNS}}/hooks/dotnet-build-format.mjs\"", "timeout": 600 }
+        ]
+      }
+    ]
+  }
+}

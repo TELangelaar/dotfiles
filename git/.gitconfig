@@ -1,7 +1,7 @@
 # This is Git's per-user configuration file.
 [user]
 	name = Thijme Langelaar
-	email = thijme.langelaar@aceve.com
+	email = thijme.langelaar@gmail.com
 [alias]
 	lg = lg1
 	lg1 = lg1-specific --all

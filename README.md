@@ -75,6 +75,9 @@ Claude Code rewrites `~/.claude/settings.json` itself, which replaces a symlink 
 
 1. `claude/settings.json` (shared)
 2. `claude/settings.windows.json` or `claude/settings.linux.json` (status line)
-3. `~/.config/claude/settings.local.json` (hooks, env, autoMode; machine-specific)
+3. `claude/settings.agentic-patterns.json` (hooks) plus `CLAUDE_CODE_PLUGIN_DIRS` listing every folder in `agentic-patterns/plugins`, only if that repo is cloned
+4. `~/.config/claude/settings.local.json` (env, autoMode; machine-specific)
 
-Re-run the install script after editing any of these. If the generated file was changed in the meantime (for example by `/model`), the old one is kept as `settings.json.dotfiles-bak`; copy anything you want to keep into one of the layers.
+The hooks and plugins live in the private [agentic-patterns](https://github.com/TELangelaar/agentic-patterns) repo, which the install script clones next to this one (`../agentic-patterns`) if it isn't there yet. If the clone fails (no access yet), the hooks and plugins are left out; clone it and re-run. `remove` leaves that clone alone.
+
+Re-run the install script after editing any of these, or after adding a plugin to agentic-patterns. If the generated file was changed in the meantime (for example by `/model`), the old one is kept as `settings.json.dotfiles-bak`; copy anything you want to keep into one of the layers.

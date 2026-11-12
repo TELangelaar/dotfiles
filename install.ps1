@@ -87,6 +87,18 @@ foreach ($file in $LocalFiles) {
     }
 }
 
+Write-Host 'agentic-patterns' -ForegroundColor Cyan
+if (Test-Path -LiteralPath $AgenticPatterns) {
+    Write-Host "  ok      $AgenticPatterns"
+} else {
+    git clone $AgenticPatternsUrl $AgenticPatterns
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "  cloned  $AgenticPatterns" -ForegroundColor Green
+    } else {
+        Write-Warning "Could not clone $AgenticPatternsUrl; Claude Code hooks and plugins are skipped. Clone it to $AgenticPatterns and re-run."
+    }
+}
+
 Write-Host 'Claude Code settings' -ForegroundColor Cyan
 $settings = Get-ClaudeSettings
 if ((Test-Path -LiteralPath $ClaudeSettings) -and (Get-Content -LiteralPath $ClaudeSettings -Raw).Trim() -eq $settings.Trim()) {

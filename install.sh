@@ -67,6 +67,16 @@ for file in "${LOCAL_FILES[@]}"; do
   fi
 done
 
+echo "agentic-patterns"
+if [ -d "$AGENTIC_PATTERNS" ]; then
+  echo "  ok      $AGENTIC_PATTERNS"
+elif git clone "$AGENTIC_PATTERNS_URL" "$AGENTIC_PATTERNS"; then
+  echo "  cloned  $AGENTIC_PATTERNS"
+else
+  echo "  warning: could not clone $AGENTIC_PATTERNS_URL; Claude Code hooks and plugins are skipped." >&2
+  echo "           Clone it to $AGENTIC_PATTERNS and re-run." >&2
+fi
+
 echo "Claude Code settings"
 settings=$(claude_settings)
 if [ -f "$CLAUDE_SETTINGS" ] && [ "$(cat "$CLAUDE_SETTINGS")" = "$settings" ]; then

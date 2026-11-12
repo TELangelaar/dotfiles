@@ -25,8 +25,13 @@ LOCAL_FILES=(
   "claude/settings.local.example.json|$HOME/.config/claude/settings.local.json"
 )
 
+# Companion repo with Claude Code hooks and plugins, cloned next to this one.
+AGENTIC_PATTERNS=$(dirname "$REPO")/agentic-patterns
+AGENTIC_PATTERNS_URL=https://github.com/TELangelaar/agentic-patterns.git
+
 # Claude Code rewrites its settings.json (which breaks symlinks), so it is generated instead:
-# claude/settings.json, overlaid with claude/settings.linux.json and the local settings.
+# claude/settings.json, overlaid with claude/settings.linux.json, the agentic-patterns hooks
+# and plugins (if that repo is cloned) and the local settings.
 CLAUDE_SETTINGS=$HOME/.claude/settings.json
 CLAUDE_LAYERS=("$REPO/claude/settings.json" "$REPO/claude/settings.linux.json" "$HOME/.config/claude/settings.local.json")
 
@@ -35,10 +40,17 @@ points_into_repo() {
 }
 
 claude_settings() {
-  local layers=()
+  local layers=() plugins plugins_layer=
   for layer in "${CLAUDE_LAYERS[@]}"; do
-    [ -f "$layer" ] && layers+=("$layer")
+    if [ -f "$layer" ]; then layers+=("$layer"); fi
   done
+  if [ -d "$AGENTIC_PATTERNS" ]; then
+    plugins_layer=$(mktemp)
+    plugins=$(printf '%s:' "$AGENTIC_PATTERNS"/plugins/*/ | sed 's|/:|:|g; s|:$||')
+    printf '{"env":{"CLAUDE_CODE_PLUGIN_DIRS":"%s"}}' "$plugins" > "$plugins_layer"
+    # Insert before the local settings, so those still win.
+    layers=("${layers[@]:0:2}" "$REPO/claude/settings.agentic-patterns.json" "$plugins_layer" "${layers[@]:2}")
+  fi
   if command -v jq >/dev/null; then
     jq -s 'reduce .[] as $x ({}; . * $x)' "${layers[@]}"
   else
@@ -57,5 +69,6 @@ for path in sys.argv[1:]:
         merge(merged, json.load(f))
 print(json.dumps(merged, indent=2, ensure_ascii=False))
 PY
-  fi | sed "s|{{HOME}}|$HOME|g"
+  fi | sed "s|{{HOME}}|$HOME|g; s|{{AGENTIC_PATTERNS}}|$AGENTIC_PATTERNS|g"
+  if [ -n "$plugins_layer" ]; then rm -f "$plugins_layer"; fi
 }
