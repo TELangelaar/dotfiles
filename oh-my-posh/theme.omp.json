@@ -53,32 +53,11 @@
           ]
         },
         {
-          "properties": {
-            "cache_duration": "none",
-            "fetch_version": true
+          "cache": {
+            "duration": "1h",
+            "strategy": "folder"
           },
-          "template": " \ue626 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} ",
-          "foreground": "#111111",
-          "powerline_symbol": "\ue0b0",
-          "background": "#8ED1F7",
-          "type": "go",
-          "style": "powerline"
-        },
-        {
           "properties": {
-            "cache_duration": "none",
-            "fetch_version": true
-          },
-          "template": " \ue624 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} ",
-          "foreground": "#111111",
-          "powerline_symbol": "\ue0b0",
-          "background": "#4063D8",
-          "type": "julia",
-          "style": "powerline"
-        },
-        {
-          "properties": {
-            "cache_duration": "none",
             "display_mode": "files",
             "fetch_virtual_env": false
           },
@@ -87,19 +66,6 @@
           "powerline_symbol": "\ue0b0",
           "background": "#FFDE57",
           "type": "python",
-          "style": "powerline"
-        },
-        {
-          "properties": {
-            "cache_duration": "none",
-            "display_mode": "files",
-            "fetch_version": true
-          },
-          "template": " \ue791 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} ",
-          "foreground": "#ffffff",
-          "powerline_symbol": "\ue0b0",
-          "background": "#AE1401",
-          "type": "ruby",
           "style": "powerline"
         },
         {

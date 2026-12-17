@@ -14,6 +14,7 @@ $Links = @(
     @{ Source = 'git\.gitconfig'; Target = "$HOME\.gitconfig" }
     @{ Source = 'git\ignore'; Target = "$HOME\.config\git\ignore" }
     @{ Source = 'git\windows.gitconfig'; Target = "$HOME\.config\git\os.gitconfig" }
+    @{ Source = 'claude\CLAUDE.md'; Target = "$HOME\.claude\CLAUDE.md" }
     @{ Source = 'claude\statusline-command.ps1'; Target = "$HOME\.claude\statusline-command.ps1" }
 )
 foreach ($skill in Get-ChildItem "$Repo\claude\skills" -Directory) {

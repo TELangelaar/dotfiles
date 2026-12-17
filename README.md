@@ -55,6 +55,7 @@ Only symlinks that point into this repo are removed.
 | `nvim/`                                | `%LOCALAPPDATA%\nvim`                                            | `~/.config/nvim`                         |
 | `git/.gitconfig`, `git/ignore`         | `~/.gitconfig`, `~/.config/git/ignore`                           | same                                     |
 | `git/windows.gitconfig` / `linux.gitconfig` | `~/.config/git/os.gitconfig`                                | same                                     |
+| `claude/CLAUDE.md`                     | `~/.claude/CLAUDE.md`                                            | same                                     |
 | `claude/statusline-command.ps1` / `.sh` | `~/.claude/`                                                    | `~/.claude/`                             |
 | `claude/skills/*`                      | `~/.claude/skills/*`                                             | same                                     |
 

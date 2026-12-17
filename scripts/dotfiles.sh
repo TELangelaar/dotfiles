@@ -11,6 +11,7 @@ LINKS=(
   "git/.gitconfig|$HOME/.gitconfig"
   "git/ignore|$HOME/.config/git/ignore"
   "git/linux.gitconfig|$HOME/.config/git/os.gitconfig"
+  "claude/CLAUDE.md|$HOME/.claude/CLAUDE.md"
   "claude/statusline-command.sh|$HOME/.claude/statusline-command.sh"
 )
 for skill in "$REPO"/claude/skills/*/; do

@@ -1,6 +1,27 @@
-if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
-  oh-my-posh init pwsh --config "$($HOME)\.config\oh-my-posh\theme.omp.json" | Invoke-Expression
+# Cache the output of slow init commands (oh-my-posh, uv) and dot-source it.
+# The cache is regenerated when the tool's exe (or the theme) is newer than the cache.
+$InitCacheDir = Join-Path $env:LOCALAPPDATA 'pwsh-init-cache'
+function Import-CachedInit {
+  param([string] $Name, [scriptblock] $Generate, [string[]] $DependsOn)
+  $cmd = Get-Command $Name -ErrorAction SilentlyContinue
+  if (-not $cmd) { return }
+  $cache = Join-Path $InitCacheDir "$Name.ps1"
+  $stale = -not (Test-Path $cache)
+  if (-not $stale) {
+    $cacheTime = (Get-Item $cache).LastWriteTimeUtc
+    foreach ($dep in @($cmd.Source) + $DependsOn) {
+      if ($dep -and (Test-Path $dep) -and (Get-Item $dep -Force).LastWriteTimeUtc -gt $cacheTime) { $stale = $true; break }
+    }
+  }
+  if ($stale) {
+    New-Item -ItemType Directory -Force $InitCacheDir | Out-Null
+    (& $Generate) | Out-String | Set-Content -Path $cache -Encoding utf8
+  }
+  . $cache
 }
+
+$OmpTheme = "$($HOME)\.config\oh-my-posh\theme.omp.json"
+Import-CachedInit -Name oh-my-posh -DependsOn $OmpTheme -Generate { oh-my-posh init pwsh --config $OmpTheme }
 
 # Import the Chocolatey Profile that contains the necessary code to enable
 # tab-completions to function for `choco`.
@@ -114,9 +135,7 @@ function gs {
   git status
 }
 
-if (Get-Command uv -ErrorAction SilentlyContinue) {
-  (& uv generate-shell-completion powershell) | Out-String | Invoke-Expression
-}
+Import-CachedInit -Name uv -Generate { uv generate-shell-completion powershell }
 
 # Machine-specific settings (not in the dotfiles repo)
 $LocalProfile = "$($HOME)\.config\powershell\profile.local.ps1"
