@@ -1,6 +1,6 @@
 # dotfiles
 
-Configs for PowerShell + Windows Terminal (Windows), zsh (Linux), oh-my-posh, Neovim, git and Claude Code.
+Configs for PowerShell + Windows Terminal + oh-my-posh (Windows), fish (Linux), Neovim, git and Claude Code.
 
 ## Install
 
@@ -50,8 +50,8 @@ Only symlinks that point into this repo are removed.
 | -------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------- |
 | `powershell/Microsoft.PowerShell_profile.ps1` | `Documents\WindowsPowerShell\…` and `Documents\PowerShell\…` | –                                        |
 | `windows-terminal/settings.json`       | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_…\LocalState` | –                                        |
-| `zsh/.zshrc`                           | –                                                                | `~/.zshrc`                               |
-| `oh-my-posh/theme.omp.json`            | `~/.config/oh-my-posh/theme.omp.json`                            | same                                     |
+| `fish/`                                | –                                                                | `~/.config/fish`                         |
+| `oh-my-posh/theme.omp.json`            | `~/.config/oh-my-posh/theme.omp.json`                            | –                                        |
 | `nvim/`                                | `%LOCALAPPDATA%\nvim`                                            | `~/.config/nvim`                         |
 | `git/.gitconfig`, `git/ignore`         | `~/.gitconfig`, `~/.config/git/ignore`                           | same                                     |
 | `git/windows.gitconfig` / `linux.gitconfig` | `~/.config/git/os.gitconfig`                                | same                                     |
@@ -66,9 +66,10 @@ This repo is public, so work- and machine-specific settings stay out of it. The 
 | File                                      | Loaded by                     |
 | ----------------------------------------- | ----------------------------- |
 | `~/.config/powershell/profile.local.ps1`  | end of the PowerShell profile |
-| `~/.zshrc.local`                          | end of `.zshrc`               |
 | `~/.gitconfig.local`                      | `[include]` in `.gitconfig`   |
 | `~/.config/claude/settings.local.json`    | merged into Claude settings   |
+
+For fish, create `~/.config/fish.local.fish` yourself if you need it; `config.fish` sources it last.
 
 ## Claude Code settings
 

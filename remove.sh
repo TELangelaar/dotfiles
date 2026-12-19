@@ -3,7 +3,7 @@
 #
 # Deletes every symlink that points into this repo and the generated ~/.claude/settings.json,
 # then restores the <name>.dotfiles-bak backups made by install.sh, if there are any.
-# Machine-specific files (~/.zshrc.local, ~/.gitconfig.local, settings.local.json) are kept
+# Machine-specific files (~/.gitconfig.local, settings.local.json) are kept
 # unless --include-local is passed.
 #
 # Usage: ./remove.sh [--include-local]

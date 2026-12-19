@@ -12,14 +12,13 @@ source "$(dirname "${BASH_SOURCE[0]}")/scripts/dotfiles.sh"
 
 install_packages() {
   if ! command -v apt-get >/dev/null; then
-    echo "  apt-get not found; install zsh, git, neovim, jq, ripgrep and oh-my-posh yourself" >&2
+    echo "  apt-get not found; install fish, git, neovim, jq and ripgrep yourself" >&2
     return
   fi
   sudo apt-get update
-  sudo apt-get install -y zsh git neovim jq ripgrep curl unzip build-essential
-  command -v oh-my-posh >/dev/null || curl -fsSL https://ohmyposh.dev/install.sh | bash -s
+  sudo apt-get install -y fish git neovim jq ripgrep curl unzip build-essential
   command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
-  [ "$(basename "${SHELL:-}")" = zsh ] || echo "  run 'chsh -s $(command -v zsh)' to make zsh your login shell"
+  [ "$(basename "${SHELL:-}")" = fish ] || echo "  run 'chsh -s $(command -v fish)' to make fish your login shell"
 }
 
 move_to_backup() {

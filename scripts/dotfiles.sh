@@ -5,8 +5,7 @@ BACKUP_SUFFIX=.dotfiles-bak
 
 # "repo path|target path" pairs. Each target becomes a symlink into the repo.
 LINKS=(
-  "zsh/.zshrc|$HOME/.zshrc"
-  "oh-my-posh/theme.omp.json|$HOME/.config/oh-my-posh/theme.omp.json"
+  "fish|$HOME/.config/fish"
   "nvim|$HOME/.config/nvim"
   "git/.gitconfig|$HOME/.gitconfig"
   "git/ignore|$HOME/.config/git/ignore"
@@ -21,7 +20,6 @@ done
 
 # "example|target" pairs. Copied once, never overwritten, never committed.
 LOCAL_FILES=(
-  "zsh/zshrc.local.example|$HOME/.zshrc.local"
   "git/gitconfig.local.example|$HOME/.gitconfig.local"
   "claude/settings.local.example.json|$HOME/.config/claude/settings.local.json"
 )

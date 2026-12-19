@@ -8,6 +8,5 @@ tar -xvf go$VERSION.$OS-$ARCH.tar.gz
 mv go go-$VERSION
 sudo mv go-$VERSION /usr/local
 
-echo "GOPATH=$HOME/projects/go" >> ~/.zshrc
-echo "PATH=$PATH:$HOME/projects/go/bin" >> ~/.zshrc
-echo "PATH=$PATH:/usr/local/go-$VERSION/bin" >> ~/.zshrc
+echo "set -gx GOPATH $HOME/projects/go" >> ~/.config/fish.local.fish
+echo "fish_add_path -g $HOME/projects/go/bin /usr/local/go-$VERSION/bin" >> ~/.config/fish.local.fish
