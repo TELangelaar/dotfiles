@@ -29,3 +29,6 @@ if status is-interactive
 end
 
 test -f ~/.config/fish.local.fish; and source ~/.config/fish.local.fish
+
+# Added by get-aspire-cli.sh
+fish_add_path $HOME/.aspire/bin

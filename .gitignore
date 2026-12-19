@@ -4,5 +4,4 @@
 .gitconfig.local
 fish.local.fish
 fish/fish_variables*
-nvim/lazy-lock.json
 *.dotfiles-bak*

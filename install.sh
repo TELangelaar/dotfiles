@@ -10,13 +10,70 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/dotfiles.sh"
 
+NVIM_VERSION=v0.13.0
+
+install_neovim() {
+  local arch tmp
+  if [ "$(command -v nvim)" = /usr/local/bin/nvim ] &&
+    [[ "$(nvim --version)" == "NVIM $NVIM_VERSION"$'\n'* ]] &&
+    nvim --clean --headless -c 'lua if not pcall(require, "vim.lsp") then vim.cmd.cquit() end' -c 'qall!' >/dev/null 2>&1; then
+    echo "  ok      neovim $NVIM_VERSION"
+    return
+  fi
+  case "$(uname -m)" in
+    x86_64) arch=x86_64 ;;
+    aarch64) arch=arm64 ;;
+    *) echo "  no Neovim build for $(uname -m); install $NVIM_VERSION yourself" >&2; return ;;
+  esac
+  tmp=$(mktemp -d)
+  curl -fsSL "https://github.com/neovim/neovim/releases/download/$NVIM_VERSION/nvim-linux-$arch.tar.gz" | tar -xz -C "$tmp"
+  sudo rm -rf "/opt/nvim-$NVIM_VERSION"
+  sudo cp -r "$tmp/nvim-linux-$arch" "/opt/nvim-$NVIM_VERSION"
+  sudo ln -sfn "/opt/nvim-$NVIM_VERSION/bin/nvim" /usr/local/bin/nvim
+  rm -rf "$tmp"
+  echo "  installed neovim $NVIM_VERSION"
+}
+
+install_tree_sitter() {
+  local arch tmp
+  if command -v tree-sitter >/dev/null || [ -x "$HOME/.cargo/bin/tree-sitter" ]; then
+    echo "  ok      tree-sitter"
+    return
+  fi
+  case "$(uname -m)" in
+    x86_64) arch=x64 ;;
+    aarch64) arch=arm64 ;;
+    *) echo "  no tree-sitter build for $(uname -m); install tree-sitter-cli yourself" >&2; return ;;
+  esac
+  tmp=$(mktemp -d)
+  curl -fsSL "https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-linux-$arch.gz" | gunzip > "$tmp/tree-sitter"
+  sudo install -m 0755 "$tmp/tree-sitter" /usr/local/bin/tree-sitter
+  rm -rf "$tmp"
+  echo "  installed tree-sitter"
+}
+
+install_icon_font() {
+  local dir=$HOME/.local/share/fonts/NerdFontsSymbolsOnly
+  if [ -d "$dir" ]; then
+    echo "  ok      $dir"
+    return
+  fi
+  mkdir -p "$dir"
+  curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.tar.xz | tar -xJ -C "$dir" || { rm -rf "$dir"; return 1; }
+  fc-cache -f "$dir"
+  echo "  installed $dir"
+}
+
 install_packages() {
   if ! command -v apt-get >/dev/null; then
-    echo "  apt-get not found; install fish, git, neovim, jq and ripgrep yourself" >&2
+    echo "  apt-get not found; install fish, git, neovim $NVIM_VERSION, tree-sitter-cli, jq, ripgrep, fd and fzf yourself" >&2
     return
   fi
   sudo apt-get update
-  sudo apt-get install -y fish git neovim jq ripgrep curl unzip build-essential
+  sudo apt-get install -y fish git jq ripgrep fd-find fzf curl unzip xz-utils fontconfig build-essential python3-venv wl-clipboard
+  install_neovim
+  install_tree_sitter
+  install_icon_font
   command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
   [ "$(basename "${SHELL:-}")" = fish ] || echo "  run 'chsh -s $(command -v fish)' to make fish your login shell"
 }

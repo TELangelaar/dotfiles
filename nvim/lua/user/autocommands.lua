@@ -1,36 +1,56 @@
-vim.cmd [[
-    augroup numbertoggle
-        autocmd!
-        autocmd BufEnter,FocusGained,InsertLeave,WinEnter * if &nu && mode() != "i" | set rnu   | endif
-        autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * if &nu                  | set nornu | endif
-    augroup END
+local group = vim.api.nvim_create_augroup('user', { clear = true })
 
-    augroup LspFormatting
-        autocmd BufWritePre * lua vim.lsp.buf.format()
-    augroup END
+local function on(events, pattern, callback)
+  vim.api.nvim_create_autocmd(events, { group = group, pattern = pattern, callback = callback })
+end
 
-    " InsertEnter * norm zz --> Vim makes line that you edit middle of the screen
-    autocmd InsertEnter * norm zz
-    " BufwritePre* %s/\s\+$//e --> any trailing whitespaces on any line are removed
-    autocmd BufWritePre * %s/\s\+$//e
+on({ 'BufEnter', 'FocusGained', 'InsertLeave', 'WinEnter' }, '*', function()
+  if vim.wo.number and vim.api.nvim_get_mode().mode ~= 'i' then
+    vim.wo.relativenumber = true
+  end
+end)
 
-    " Programming languages specific stuff
-    augroup language_specifics
-        " Rust
-        " autocmd BufWritePost *.rs !rustfmt %
-        " autocmd CursorMoved,InsertLeave,BufEnter,BufWinEnter,TabEnter,BufWritePost *.rs lua require'lsp_extensions'.inlay_hints{ prefix = '', highlight = "Comment", enabled = {"TypeHint", "ChainingHint", "ParameterHint"} }
-    augroup END
+on({ 'BufLeave', 'FocusLost', 'InsertEnter', 'WinLeave' }, '*', function()
+  if vim.wo.number then
+    vim.wo.relativenumber = false
+  end
+end)
 
-    " skeleton stuff
-    augroup templates
-        autocmd BufNewFile *.sh    0r ~/.config/nvim/templates/skeleton.sh
-        autocmd BufNewFile *.py    0r ~/.config/nvim/templates/skeleton.py
-        autocmd BufNewFile *.c     0r ~/.config/nvim/templates/skeleton.c
-        autocmd BufNewFile *.html  0r ~/.config/nvim/templates/skeleton.html
-    augroup END
+on('InsertEnter', '*', function()
+  vim.cmd('normal! zz')
+end)
 
-    augroup vimrc_autocmds
-        autocmd BufEnter * highlight OverLength ctermbg=darkgrey guibg=#592929
-        autocmd BufEnter * match OverLength /\%160v.*/
-    augroup END
-]]
+on('TextYankPost', '*', function()
+  vim.hl.on_yank()
+end)
+
+local keep_trailing_whitespace = { markdown = true, diff = true }
+on('BufWritePre', '*', function(event)
+  if keep_trailing_whitespace[vim.bo[event.buf].filetype] or vim.bo[event.buf].binary then
+    return
+  end
+  local view = vim.fn.winsaveview()
+  vim.cmd([[keeppatterns %s/\s\+$//e]])
+  vim.fn.winrestview(view)
+end)
+
+on('FileType', 'cs', function()
+  vim.bo.shiftwidth = 4
+  vim.bo.softtabstop = 4
+  vim.bo.tabstop = 4
+end)
+
+on('BufNewFile', { '*.sh', '*.py', '*.c', '*.html' }, function(event)
+  local template =
+    vim.fs.joinpath(vim.fn.stdpath('config'), 'templates', 'skeleton.' .. vim.fn.fnamemodify(event.file, ':e'))
+  vim.api.nvim_buf_set_lines(event.buf, 0, -1, false, vim.fn.readfile(template))
+end)
+
+local function highlight_overlength()
+  vim.api.nvim_set_hl(0, 'OverLength', { bg = '#592929' })
+end
+highlight_overlength()
+on('ColorScheme', '*', highlight_overlength)
+on('BufWinEnter', '*', function(event)
+  vim.cmd(vim.bo[event.buf].buftype == '' and [[match OverLength /\%161v.*/]] or 'match none')
+end)

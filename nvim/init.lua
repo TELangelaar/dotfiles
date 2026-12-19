@@ -1,8 +1,11 @@
-require "user.options"
-require "user.autocommands"
-require "user.keymaps"
-require "user.plugins"
-require "user.lsp"
-require("user.plugins.color-themes.darkplus.lua.darkplus")
-require "user.colorscheme" -- has to be setup after lsp
---require "user.telescope"
+vim.loader.enable()
+
+vim.g.mapleader = ' '
+vim.g.maplocalleader = ' '
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+require('user.options')
+require('user.keymaps')
+require('user.autocommands')
+require('user.plugins')

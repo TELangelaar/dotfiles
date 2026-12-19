@@ -1,70 +1,35 @@
-local opts = { noremap = true, silent = true }
+local function map(mode, lhs, rhs, desc)
+  vim.keymap.set(mode, lhs, rhs, { silent = true, desc = desc })
+end
 
-local keymap = vim.api.nvim_set_keymap
+map({ 'n', 'x' }, '<Space>', '<Nop>')
+map('i', 'jk', '<Esc>', 'Leave insert mode')
 
--- Modes
---   normal_mode = "n",
---   insert_mode = "i",
---   visual_mode = "v",
---   visual_block_mode = "x",
---   term_mode = "t",
---   command_mode = "c",
+map('n', '<leader>w', '<cmd>w<CR>', 'Save')
+map('n', '<leader>q', '<cmd>wqall<CR>', 'Save all and quit')
 
-keymap("n", ",tw", ":g/./normal gqq<CR>", opts)
+map('n', '<C-h>', '<C-w>h', 'Window left')
+map('n', '<C-j>', '<C-w>j', 'Window down')
+map('n', '<C-k>', '<C-w>k', 'Window up')
+map('n', '<C-l>', '<C-w>l', 'Window right')
 
--- Remap space as leader key
-keymap("", "<Space>", "<Nop>", opts)
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
+map('n', '<C-d>', '<C-d>zz', 'Half page down')
+map('n', '<C-u>', '<C-u>zz', 'Half page up')
 
--- Normal
--- Better window navigation
-keymap("n", "<C-h>", "<C-w>h", opts)
-keymap("n", "<C-j>", "<C-w>j", opts)
-keymap("n", "<C-k>", "<C-w>k", opts)
-keymap("n", "<C-l>", "<C-w>l", opts)
+map('n', '<S-l>', '<cmd>bnext<CR>', 'Next buffer')
+map('n', '<S-h>', '<cmd>bprevious<CR>', 'Previous buffer')
 
--- Better vertical navigation
-keymap("n", "<C-d>", "<C-d>zz", opts)
-keymap("n", "<C-u>", "<C-u>zz", opts)
+map('n', '<A-j>', '<cmd>m .+1<CR>==', 'Move line down')
+map('n', '<A-k>', '<cmd>m .-2<CR>==', 'Move line up')
+map('x', '<A-j>', ":m '>+1<CR>gv=gv", 'Move selection down')
+map('x', '<A-k>', ":m '<-2<CR>gv=gv", 'Move selection up')
+map('x', 'J', ":m '>+1<CR>gv=gv", 'Move selection down')
+map('x', 'K', ":m '<-2<CR>gv=gv", 'Move selection up')
 
--- Open explorer
-keymap("n", "<leader>e", ":NvimTreeToggle<CR>", opts)
--- Open Terminal
-keymap("n", "<leader>t", ":ToggleTerm<CR>", opts)
+map('x', '<', '<gv', 'Indent left')
+map('x', '>', '>gv', 'Indent right')
+map('x', 'p', 'P', 'Paste without yanking the selection')
+map('x', '<C-c>', '"+y', 'Copy to clipboard')
 
--- Navigate buffers
-keymap("n", "<S-l>", ":bnext<CR>", opts)
-keymap("n", "<S-h>", ":bprevious<CR>", opts)
-keymap("n", "<S-d>", ":Bdelete<CR>", opts)
-
--- Move text up and down
-keymap("n", "<A-j>", "<Esc>:m .+1<CR>==gi", opts)
-keymap("n", "<A-k>", "<Esc>:m .-2<CR>==gi", opts)
-
--- Insert
--- Press jk to go to normal mode
-keymap("i", "jk", "<ESC>", opts)
-
--- Visual
--- Stay in indent mode
-keymap("v", "<", "<gv", opts)
-keymap("v", ">", ">gv", opts)
-
--- Move text up and down
-keymap("v", "<A-j>", ":m .+1<CR>==", opts)
-keymap("v", "<A-k>", ":m .-2<CR>==", opts)
-keymap("v", "p", '"_dP', opts)
-
--- Toggle highlight search
-keymap("v", ",<space>", ":nohlsearch<CR>", opts)
--- Ctrl+C now works for copying to clipboard
-keymap("v", "<C-c>", '"+y', opts)
-
-
--- Visual Block --
--- Move text up and down
-keymap("x", "J", ":move '>+1<CR>gv-gv", opts)
-keymap("x", "K", ":move '<-2<CR>gv-gv", opts)
-keymap("x", "<A-j>", ":move '>+1<CR>gv-gv", opts)
-keymap("x", "<A-k>", ":move '<-2<CR>gv-gv", opts)
+map('n', ',<Space>', '<cmd>nohlsearch<CR>', 'Clear search highlight')
+map('n', ',tw', '<cmd>g/./normal gqq<CR>', 'Rewrap every line')

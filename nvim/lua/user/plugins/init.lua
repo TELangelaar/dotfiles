@@ -1,97 +1,58 @@
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
-  vim.fn.system({
-    "git",
-    "clone",
-    "--filter=blob:none",
-    "https://github.com/folke/lazy.nvim.git",
-    "--branch=stable", -- latest stable release
-    lazypath,
-  })
-  print("Installing lazyvim. Close and reopen NeoVim ...")
+vim.api.nvim_create_autocmd('PackChanged', {
+  group = vim.api.nvim_create_augroup('user_pack', { clear = true }),
+  callback = function(event)
+    local name, kind = event.data.spec.name, event.data.kind
+    if kind ~= 'install' and kind ~= 'update' then
+      return
+    end
+
+    if name == 'telescope-fzf-native.nvim' and vim.fn.executable('make') == 1 then
+      local result = vim.system({ 'make' }, { cwd = event.data.path }):wait()
+      if result.code ~= 0 then
+        vim.notify('Building telescope-fzf-native failed:\n' .. result.stderr, vim.log.levels.ERROR)
+      end
+    elseif name == 'nvim-treesitter' and kind == 'update' then
+      if not event.data.active then
+        vim.cmd.packadd('nvim-treesitter')
+      end
+      vim.cmd('TSUpdate')
+    end
+  end,
+})
+
+local function gh(repo, version)
+  return { src = 'https://github.com/' .. repo, version = version }
 end
-vim.opt.rtp:prepend(lazypath)
 
--- Use a protected call so we dont error out on first use
-local status_ok, lazy = pcall(require, "lazy")
-if not status_ok then
-  print("lazy does not exist")
-  return
-end
+vim.pack.add({
+  gh('Mofiqul/vscode.nvim'),
+  gh('nvim-mini/mini.nvim'),
+  gh('folke/which-key.nvim'),
+  gh('nvim-tree/nvim-tree.lua'),
+  gh('akinsho/toggleterm.nvim'),
+  gh('lewis6991/gitsigns.nvim'),
 
-local plugins = {
-  -- defaults
-  "nvim-lua/plenary.nvim",                                                               -- useful functions written by TJDeVries, used in a lot of packages
-  { "goolord/alpha-nvim",   lazy = true, dependencies = "nvim-tree/nvim-web-devicons" }, -- nice start screen
-  { "folke/which-key.nvim", lazy = true },                                               -- shop keymaps
+  gh('nvim-lua/plenary.nvim'),
+  gh('nvim-telescope/telescope.nvim'),
+  gh('nvim-telescope/telescope-fzf-native.nvim'),
 
-  -- handy utils
-  "numToStr/Comment.nvim",                           -- better commenting
-  "akinsho/toggleterm.nvim",                         -- open terminal
-  "moll/vim-bbye",                                   -- better buffer deletion
-  { "kylechui/nvim-surround",  event = "VeryLazy" }, -- surround with brackets/accolades etc etc
-  "windwp/nvim-autopairs",                           -- autoclose pairs
-  "norcalli/nvim-colorizer.lua",
+  gh('nvim-treesitter/nvim-treesitter', 'main'),
 
-  -- editor styling (tree, bufferline, lualine, etc etc)
-  "nvim-tree/nvim-web-devicons",
-  { "nvim-tree/nvim-tree.lua", dependencies = { 'nvim-tree/nvim-web-devicons' } },
-  {
-    "akinsho/bufferline.nvim",
-    version = "*",
-    dependencies = {
-      "nvim-tree/nvim-web-devicons" }
-  },
-  { 'nvim-lualine/lualine.nvim', dependencies = { 'nvim-tree/nvim-web-devicons' } },
+  gh('rafamadriz/friendly-snippets'),
+  gh('saghen/blink.cmp', vim.version.range('1.*')),
 
-  -- colorschemes
-  "lunarvim/colorschemes",
+  gh('neovim/nvim-lspconfig'),
+  gh('mason-org/mason.nvim'),
+  gh('WhoIsSethDaniel/mason-tool-installer.nvim'),
+  gh('seblyng/roslyn.nvim'),
+  gh('stevearc/conform.nvim'),
+}, { confirm = false })
 
-
-  -- LSP
-  "williamboman/mason.nvim",           -- mason for LSP, DAP, Formatters etc
-  "williamboman/mason-lspconfig.nvim", -- bridges the gap between nvim-lspconfig and mason
-  "neovim/nvim-lspconfig",             -- enable LSP
-
-  -- Autocompletions
-  "hrsh7th/nvim-cmp",    -- The completion plugin
-  "hrsh7th/cmp-buffer",  -- buffer completions
-  "hrsh7th/cmp-path",    -- path completions
-  "hrsh7th/cmp-cmdline", -- cmdline completions
-  "hrsh7th/cmp-nvim-lsp",
-  "hrsh7th/cmp-nvim-lua",
-
-  -- snippets
-  "L3MON4D3/LuaSnip",                            -- snippet engine
-  { "saadparwaiz1/cmp_luasnip",  lazy = true, }, -- snippet completions
-  "rafamadriz/friendly-snippets",                -- a bunch of snippets to use
-
-  -- Treesitter
-  "nvim-treesitter/nvim-treesitter",
-
-  -- Telescope
-  {
-    "nvim-telescope/telescope.nvim",
-    tag = "0.1.4",
-    dependencies = { "nvim-lua/plenary.nvim",
-      "BurntSushi/ripgrep" }
-  },
-  { "BurntSushi/ripgrep",                       tag = "13.0.0" },
-  { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make', dependencies = "nvim-telescope/telescope.nvim" }
-}
-
-local opts = {}
-lazy.setup(plugins, opts)
-
-require("user.plugins.whichkey-setup")
-require("user.plugins.nvimsurround-setup")
-require("user.plugins.comment-setup")
-require("user.plugins.toggleterm-setup")
-require("user.plugins.autopairs-setup")
-require("user.plugins.bufferline-setup")
-require("user.plugins.lualine-setup")
-require("user.plugins.nvimtree-setup")
-require("user.plugins.alpha-setup")
-require("user.plugins.telescope-setup")
-require("user.plugins.treesitter-setup")
-require("user.plugins.color-themes.darkplus.lua.darkplus")
+require('user.plugins.ui')
+require('user.plugins.editing')
+require('user.plugins.git')
+require('user.plugins.telescope')
+require('user.plugins.treesitter')
+require('user.plugins.completion')
+require('user.plugins.lsp')
+require('user.plugins.format')

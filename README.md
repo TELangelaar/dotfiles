@@ -13,7 +13,7 @@ Configs for PowerShell + Windows Terminal + oh-my-posh (Windows), fish (Linux), 
 ```sh
 # Linux
 ./install.sh              # link dotfiles
-./install.sh --packages   # also install the tools (apt)
+./install.sh --packages   # also install the tools (apt, plus Neovim and tree-sitter from GitHub)
 ```
 
 The install scripts are safe to re-run. Anything already at a target path is moved to `<name>.dotfiles-bak`.
@@ -70,6 +70,12 @@ This repo is public, so work- and machine-specific settings stay out of it. The 
 | `~/.config/claude/settings.local.json`    | merged into Claude settings   |
 
 For fish, create `~/.config/fish.local.fish` yourself if you need it; `config.fish` sources it last.
+
+## Neovim
+
+Needs Neovim 0.12 or later and the `tree-sitter` CLI. The first start installs the plugins, parsers, language servers and formatters; the tools for Go, JavaScript/TypeScript and C# are only installed when `go`, `npm` or `dotnet` is on PATH.
+
+Update plugins with `:lua vim.pack.update()` (review, then `:w` to apply) and commit `nvim/nvim-pack-lock.json`. Manage language tools with `:Mason`.
 
 ## Claude Code settings
 
