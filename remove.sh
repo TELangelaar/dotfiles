@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Removes the dotfiles installed by install.sh.
 #
-# Deletes every symlink that points into this repo and the generated ~/.claude/settings.json,
+# Deletes every symlink that points into this repo, the generated ~/.config/theme and ~/.claude/settings.json,
 # then restores the <name>.dotfiles-bak backups made by install.sh, if there are any.
-# Machine-specific files (~/.gitconfig.local, settings.local.json) are kept
+# Machine-specific files (~/.gitconfig.local, sway.local.conf, settings.local.json) are kept
 # unless --include-local is passed.
 #
 # Usage: ./remove.sh [--include-local]
@@ -28,6 +28,12 @@ for link in "${LINKS[@]}"; do
     echo "  skipped  $target (not a link into this repo)"
   fi
 done
+
+echo "Theme"
+if [ -d "$THEME_DIR" ]; then
+  rm -r "$THEME_DIR"
+  echo "  removed  $THEME_DIR"
+fi
 
 echo "Claude Code settings"
 if [ -f "$CLAUDE_SETTINGS" ]; then

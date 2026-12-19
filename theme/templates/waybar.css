@@ -1,0 +1,10 @@
+@define-color theme_bg #${bg};
+@define-color theme_surface #${surface};
+@define-color theme_muted #${muted};
+@define-color theme_text #${text};
+@define-color theme_strong #${strong};
+@define-color theme_focus #${focus};
+@define-color theme_on_focus #${on_focus};
+@define-color theme_alert #${alert};
+@define-color theme_on_alert #${on_alert};
+@define-color theme_warn #${warn};

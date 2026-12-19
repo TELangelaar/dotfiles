@@ -3,5 +3,6 @@
 *.local.json
 .gitconfig.local
 fish.local.fish
+sway.local.conf
 fish/fish_variables*
 *.dotfiles-bak*

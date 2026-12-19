@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
+out=${XDG_CONFIG_HOME:-$HOME/.config}/theme
+
+usage() {
+  echo "Usage: theme [palette] [--greeter]"
+  echo "Palettes:"
+  for file in "$root"/palettes/*.env; do echo "  $(basename "$file" .env)"; done
+}
+
+palette='' greeter=false
+for arg in "$@"; do
+  case "$arg" in
+    --greeter) greeter=true ;;
+    -h | --help) usage; exit ;;
+    -*) usage >&2; exit 1 ;;
+    *) palette=$arg ;;
+  esac
+done
+
+if [ -z "$palette" ]; then
+  if [ -f "$out/current" ]; then palette=$(cat "$out/current"); else palette=oasis; fi
+fi
+
+palette_file=$root/palettes/$palette.env
+if [ ! -f "$palette_file" ]; then
+  echo "No palette named '$palette'" >&2
+  usage >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+(
+  set -a
+  source "$palette_file"
+  set +a
+  names=$(sed -n 's/^\([a-z_]*\)=.*/${\1}/p' "$palette_file")
+  for template in "$root"/templates/*; do
+    envsubst "$names" < "$template" > "$tmp/$(basename "$template")"
+  done
+)
+
+if grep -rn '\${' "$tmp" >&2; then
+  echo "Palette '$palette' is missing the colors above; nothing was changed" >&2
+  exit 1
+fi
+
+mkdir -p "$out"
+cp "$tmp"/* "$out/"
+echo "$palette" > "$out/current"
+echo "Applied $palette"
+
+if [ -n "${SWAYSOCK:-}" ]; then swaymsg -q reload || echo "Could not reload sway" >&2; fi
+
+if $greeter; then
+  sudo install -d -m 755 /etc/greetd/theme
+  sudo install -m 644 "$out/foot.ini" "$out/sway" /etc/greetd/theme/
+  echo "Applied $palette to the greeter"
+fi

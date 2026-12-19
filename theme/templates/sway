@@ -1,0 +1,6 @@
+set $theme_bg #${bg}
+
+client.focused          #${focus}   #${focus}   #${on_focus} #${info}    #${focus}
+client.focused_inactive #${surface} #${surface} #${text}     #${surface} #${surface}
+client.unfocused        #${surface} #${surface} #${muted}    #${surface} #${surface}
+client.urgent           #${alert}   #${alert}   #${on_alert} #${alert}   #${alert}

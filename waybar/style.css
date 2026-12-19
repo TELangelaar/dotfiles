@@ -1,0 +1,55 @@
+@import url("../theme/waybar.css");
+
+* {
+    font-family: "JetBrains Mono", "FontAwesome", monospace;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: @theme_bg;
+    color: @theme_text;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: @theme_muted;
+    background: transparent;
+    box-shadow: none;
+}
+
+#workspaces button:hover {
+    background: @theme_surface;
+}
+
+#workspaces button.focused {
+    color: @theme_on_focus;
+    background: @theme_focus;
+}
+
+#workspaces button.urgent {
+    color: @theme_on_alert;
+    background: @theme_alert;
+}
+
+#mode {
+    padding: 0 10px;
+    color: @theme_on_alert;
+    background: @theme_alert;
+}
+
+#wireplumber,
+#network,
+#cpu,
+#memory,
+#tray,
+#clock {
+    padding: 0 10px;
+}
+
+#wireplumber.muted,
+#network.disconnected {
+    color: @theme_muted;
+}

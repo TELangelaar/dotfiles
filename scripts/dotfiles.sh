@@ -10,6 +10,10 @@ LINKS=(
   "git/.gitconfig|$HOME/.gitconfig"
   "git/ignore|$HOME/.config/git/ignore"
   "git/linux.gitconfig|$HOME/.config/git/os.gitconfig"
+  "sway|$HOME/.config/sway"
+  "waybar|$HOME/.config/waybar"
+  "foot|$HOME/.config/foot"
+  "theme/theme|$HOME/.local/bin/theme"
   "claude/CLAUDE.md|$HOME/.claude/CLAUDE.md"
   "claude/statusline-command.sh|$HOME/.claude/statusline-command.sh"
 )
@@ -21,6 +25,7 @@ done
 # "example|target" pairs. Copied once, never overwritten, never committed.
 LOCAL_FILES=(
   "git/gitconfig.local.example|$HOME/.gitconfig.local"
+  "sway/sway.local.example.conf|$HOME/.config/sway.local.conf"
   "claude/settings.local.example.json|$HOME/.config/claude/settings.local.json"
 )
 
@@ -28,6 +33,8 @@ LOCAL_FILES=(
 # claude/settings.json, overlaid with claude/settings.linux.json and the local settings.
 CLAUDE_SETTINGS=$HOME/.claude/settings.json
 CLAUDE_LAYERS=("$REPO/claude/settings.json" "$REPO/claude/settings.linux.json" "$HOME/.config/claude/settings.local.json")
+
+THEME_DIR=$HOME/.config/theme
 
 points_into_repo() {
   [ -L "$1" ] && [[ "$(readlink "$1")" == "$REPO"/* ]]

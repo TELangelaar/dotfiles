@@ -2,7 +2,7 @@
 # Installs the dotfiles in this repo on Linux.
 #
 # Symlinks the configs into place, copies machine-specific templates that don't exist yet
-# and generates ~/.claude/settings.json. Existing files are moved aside to <name>.dotfiles-bak.
+# and generates ~/.config/theme and ~/.claude/settings.json. Existing files are moved aside to <name>.dotfiles-bak.
 # Safe to run repeatedly.
 #
 # Usage: ./install.sh [--packages]
@@ -70,7 +70,8 @@ install_packages() {
     return
   fi
   sudo apt-get update
-  sudo apt-get install -y fish git jq ripgrep fd-find fzf curl unzip xz-utils fontconfig build-essential python3-venv wl-clipboard
+  sudo apt-get install -y fish git jq ripgrep fd-find fzf curl unzip xz-utils fontconfig build-essential python3-venv wl-clipboard gettext-base \
+    sway swaylock swayidle waybar wofi foot grim slurp brightnessctl wireplumber pavucontrol fonts-jetbrains-mono fonts-font-awesome
   install_neovim
   install_tree_sitter
   install_icon_font
@@ -122,6 +123,13 @@ for file in "${LOCAL_FILES[@]}"; do
     echo "  created $target"
   fi
 done
+
+echo "Theme"
+if command -v envsubst >/dev/null; then
+  "$REPO/theme/theme"
+else
+  echo "  envsubst not found; install gettext-base and run $REPO/theme/theme" >&2
+fi
 
 echo "Claude Code settings"
 settings=$(claude_settings)

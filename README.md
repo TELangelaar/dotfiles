@@ -1,6 +1,6 @@
 # dotfiles
 
-Configs for PowerShell + Windows Terminal + oh-my-posh (Windows), fish (Linux), Neovim, git and Claude Code.
+Configs for PowerShell + Windows Terminal + oh-my-posh (Windows), fish, sway, waybar and foot (Linux), Neovim, git and Claude Code.
 
 ## Install
 
@@ -55,6 +55,8 @@ Only symlinks that point into this repo are removed.
 | `nvim/`                                | `%LOCALAPPDATA%\nvim`                                            | `~/.config/nvim`                         |
 | `git/.gitconfig`, `git/ignore`         | `~/.gitconfig`, `~/.config/git/ignore`                           | same                                     |
 | `git/windows.gitconfig` / `linux.gitconfig` | `~/.config/git/os.gitconfig`                                | same                                     |
+| `sway/`, `waybar/`, `foot/`            | –                                                                | `~/.config/…`                            |
+| `theme/theme`                          | –                                                                | `~/.local/bin/theme`                     |
 | `claude/CLAUDE.md`                     | `~/.claude/CLAUDE.md`                                            | same                                     |
 | `claude/statusline-command.ps1` / `.sh` | `~/.claude/`                                                    | `~/.claude/`                             |
 | `claude/skills/*`                      | `~/.claude/skills/*`                                             | same                                     |
@@ -67,9 +69,22 @@ This repo is public, so work- and machine-specific settings stay out of it. The 
 | ----------------------------------------- | ----------------------------- |
 | `~/.config/powershell/profile.local.ps1`  | end of the PowerShell profile |
 | `~/.gitconfig.local`                      | `[include]` in `.gitconfig`   |
+| `~/.config/sway.local.conf`               | end of the sway config        |
 | `~/.config/claude/settings.local.json`    | merged into Claude settings   |
 
 For fish, create `~/.config/fish.local.fish` yourself if you need it; `config.fish` sources it last.
+
+## Theme (Linux)
+
+`theme/palettes/*.env` holds the colors. `theme <palette>` fills in `theme/templates/*`, writes the result to `~/.config/theme` and reloads sway.
+
+```sh
+theme                    # reapply the current palette
+theme oasis              # switch palette
+theme oasis --greeter    # also update the login screen in /etc/greetd/theme (asks for sudo)
+```
+
+To add a palette, copy `oasis.env` and change the values; every name below the first block must stay. Open foot windows keep their old colors. The config files in `/etc/greetd` are not part of this repo.
 
 ## Neovim
 

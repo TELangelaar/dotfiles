@@ -1,0 +1,45 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 0,
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-center": ["sway/window"],
+    "modules-right": ["wireplumber", "network", "cpu", "memory", "tray", "clock"],
+    "sway/window": {
+        "max-length": 80
+    },
+    "wireplumber": {
+        "format": "VOL {volume}%",
+        "format-muted": "MUTED",
+        "max-volume": 100,
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+    "network": {
+        "format-wifi": "WIFI {signalStrength}%",
+        "format-ethernet": "ETH",
+        "format-linked": "NO IP",
+        "format-disconnected": "OFFLINE",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format-wifi": "{essid}\n{ifname}: {ipaddr}/{cidr}"
+    },
+    "cpu": {
+        "interval": 5,
+        "format": "CPU {usage}%",
+        "on-click": "foot top"
+    },
+    "memory": {
+        "interval": 5,
+        "format": "MEM {percentage}%",
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB"
+    },
+    "tray": {
+        "spacing": 8
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    }
+}
