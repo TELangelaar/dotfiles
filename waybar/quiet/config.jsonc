@@ -1,0 +1,53 @@
+{
+    "include": [
+        "~/.config/waybar/modules.jsonc"
+    ],
+    "wireplumber": {
+        "format": "<span size='large'>{icon}</span>",
+        "format-muted": "<span size='large'>󰝟</span>",
+        "max-volume": 100,
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "format-icons": [
+            "󰕿",
+            "󰖀",
+            "󰕾"
+        ],
+        "tooltip-format": "{volume}%  {node_name}"
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "{:%A %d %B}\n\n<tt>{calendar}</tt>"
+    },
+    "height": 30,
+    "modules-right": [
+        "group/system",
+        "wireplumber",
+        "network",
+        "idle_inhibitor",
+        "tray"
+    ],
+    "group/system": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 250,
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "temperature",
+            "custom/disks",
+            "memory",
+            "custom/gpu",
+            "cpu"
+        ]
+    },
+    "sway/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "default": "󰝥",
+            "focused": "󰝥",
+            "urgent": "󰝥"
+        }
+    }
+}

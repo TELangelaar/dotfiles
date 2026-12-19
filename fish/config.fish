@@ -10,6 +10,7 @@ if status is-interactive
     set -g fish_key_bindings fish_vi_key_bindings
     bind -M insert ctrl-r history-pager
     bind -M insert ctrl-f forward-char
+    bind -M insert ctrl-o 'o; commandline -f repaint'
     set -g fish_cursor_default block
     set -g fish_cursor_insert line
     set -g fish_cursor_replace_one underscore

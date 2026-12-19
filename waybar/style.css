@@ -1,23 +1,30 @@
-@import url("../theme/waybar.css");
-
-* {
-    font-family: "JetBrains Mono", "FontAwesome", monospace;
-    font-size: 13px;
-    min-height: 0;
-    border: none;
-    border-radius: 0;
-}
+@import url("common.css");
 
 window#waybar {
-    background: @theme_bg;
-    color: @theme_text;
+    background: transparent;
+}
+
+#workspaces,
+#mode,
+#clock,
+#system,
+#controls {
+    background: alpha(@theme_bg, 0.88);
+    border-radius: 14px;
+    padding: 0 8px;
+}
+
+#mode,
+#controls {
+    margin-left: 8px;
 }
 
 #workspaces button {
-    padding: 0 10px;
+    min-width: 14px;
+    margin: 6px 2px;
+    padding: 0 5px;
     color: @theme_muted;
-    background: transparent;
-    box-shadow: none;
+    border-radius: 11px;
 }
 
 #workspaces button:hover {
@@ -25,6 +32,7 @@ window#waybar {
 }
 
 #workspaces button.focused {
+    padding: 0 12px;
     color: @theme_on_focus;
     background: @theme_focus;
 }
@@ -34,22 +42,23 @@ window#waybar {
     background: @theme_alert;
 }
 
-#mode {
-    padding: 0 10px;
-    color: @theme_on_alert;
-    background: @theme_alert;
-}
-
+#cpu,
+#temperature,
+#custom-gpu,
+#memory,
+#custom-disks,
 #wireplumber,
 #network,
-#cpu,
-#memory,
-#tray,
-#clock {
-    padding: 0 10px;
+#idle_inhibitor,
+#tray {
+    padding: 0 8px;
 }
 
-#wireplumber.muted,
-#network.disconnected {
-    color: @theme_muted;
+#mode,
+#clock {
+    padding: 0 18px;
+}
+
+#clock {
+    color: @theme_strong;
 }

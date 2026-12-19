@@ -71,7 +71,7 @@ install_packages() {
   fi
   sudo apt-get update
   sudo apt-get install -y fish git jq ripgrep fd-find fzf curl unzip xz-utils fontconfig build-essential python3-venv wl-clipboard gettext-base \
-    sway swaylock swayidle waybar wofi foot grim slurp brightnessctl wireplumber pavucontrol fonts-jetbrains-mono fonts-font-awesome
+    sway swaylock swayidle waybar wofi foot grim slurp brightnessctl wireplumber pavucontrol htop fonts-jetbrains-mono fonts-font-awesome
   install_neovim
   install_tree_sitter
   install_icon_font

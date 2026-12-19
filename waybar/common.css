@@ -1,0 +1,48 @@
+@import url("../theme/waybar.css");
+
+* {
+    font-family: "JetBrains Mono", "Symbols Nerd Font", monospace;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    color: @theme_text;
+}
+
+#workspaces button {
+    background: transparent;
+    box-shadow: none;
+}
+
+#mode {
+    color: @theme_alert;
+}
+
+.warning,
+#idle_inhibitor.activated {
+    color: @theme_warn;
+}
+
+.critical {
+    color: @theme_alert;
+}
+
+#wireplumber.muted,
+#network.disconnected,
+#idle_inhibitor.deactivated {
+    color: @theme_muted;
+}
+
+tooltip {
+    background: @theme_bg;
+    border: 1px solid @theme_surface;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: @theme_text;
+    padding: 4px;
+}

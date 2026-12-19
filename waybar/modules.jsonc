@@ -1,0 +1,72 @@
+{
+    "layer": "top",
+    "position": "top",
+    "spacing": 0,
+    "network": {
+        "format-wifi": "<span size='large'>󰖩</span>",
+        "format-ethernet": "<span size='large'>󰈀</span>",
+        "format-linked": "<span size='large'>󰲛</span>",
+        "format-disconnected": "<span size='large'>󰲛</span>",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
+        "tooltip-format-wifi": "{essid} {signalStrength}%\n{ifname}: {ipaddr}/{cidr}",
+        "interval": 5
+    },
+    "cpu": {
+        "interval": 5,
+        "format": "<span alpha='60%' size='large'>󰻠</span> {usage}%",
+        "states": {
+            "warning": 80,
+            "critical": 95
+        },
+        "on-click": "foot htop"
+    },
+    "memory": {
+        "interval": 5,
+        "format": "<span alpha='60%' size='large'>󰍛</span> {percentage}%",
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+        "states": {
+            "warning": 80,
+            "critical": 92
+        }
+    },
+    "temperature": {
+        "interval": 5,
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input",
+        "warning-threshold": 75,
+        "critical-threshold": 88,
+        "format": "<span alpha='60%' size='large'>󰔏</span> {temperatureC}°",
+        "tooltip-format": "CPU {temperatureC}°C"
+    },
+    "custom/gpu": {
+        "exec": "~/.config/waybar/scripts/gpu",
+        "return-type": "json",
+        "interval": 5,
+        "format": "<span alpha='60%' size='large'>󰢮</span> {}"
+    },
+    "custom/disks": {
+        "exec": "~/.config/waybar/scripts/disks",
+        "return-type": "json",
+        "interval": 60,
+        "format": "<span alpha='60%' size='large'>󰋊</span> {}"
+    },
+    "idle_inhibitor": {
+        "format": "<span size='large'>{icon}</span>",
+        "format-icons": {
+            "activated": "󰅶",
+            "deactivated": "󰾪"
+        },
+        "tooltip-format-activated": "Staying awake",
+        "tooltip-format-deactivated": "Locks after 10 min"
+    },
+    "tray": {
+        "spacing": 8
+    },
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
+    "modules-center": [
+        "clock"
+    ]
+}

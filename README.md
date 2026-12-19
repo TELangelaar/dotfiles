@@ -74,6 +74,18 @@ This repo is public, so work- and machine-specific settings stay out of it. The 
 
 For fish, create `~/.config/fish.local.fish` yourself if you need it; `config.fish` sources it last.
 
+## Waybar (Linux)
+
+`waybar/config.jsonc` and `waybar/style.css` are the default look: floating pills. `waybar/quiet/` is a sparser alternative. Both build on `modules.jsonc` and `common.css`. To use quiet, change the `bar` block in `sway/config` to:
+
+```
+bar {
+    swaybar_command waybar -c ~/.config/waybar/quiet/config.jsonc -s ~/.config/waybar/quiet/style.css
+}
+```
+
+The CPU temperature path in `modules.jsonc` is for an AMD Zen desktop; on other hardware, point `hwmon-path-abs` at the right sensor under `/sys/class/hwmon`.
+
 ## Theme (Linux)
 
 `theme/palettes/*.env` holds the colors. `theme <palette>` fills in `theme/templates/*`, writes the result to `~/.config/theme` and reloads sway.

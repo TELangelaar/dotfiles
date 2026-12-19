@@ -1,0 +1,53 @@
+@import url("../common.css");
+
+window#waybar {
+    background: alpha(@theme_bg, 0.75);
+}
+
+#workspaces {
+    padding-left: 8px;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    color: alpha(@theme_muted, 0.7);
+}
+
+#workspaces button label {
+    font-size: 9px;
+}
+
+#workspaces button:hover {
+    color: @theme_text;
+}
+
+#workspaces button.focused {
+    color: @theme_focus;
+}
+
+#workspaces button.urgent {
+    color: @theme_alert;
+}
+
+#mode,
+#cpu,
+#temperature,
+#custom-gpu,
+#memory,
+#custom-disks,
+#wireplumber,
+#network,
+#idle_inhibitor,
+#tray,
+#clock {
+    padding: 0 9px;
+}
+
+#clock {
+    color: @theme_strong;
+    font-weight: bold;
+}
+
+#tray {
+    padding-right: 14px;
+}
