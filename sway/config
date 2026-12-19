@@ -21,6 +21,8 @@ set $lock swaylock -f -C ~/.config/theme/swaylock
 
 include ~/.config/theme/sway
 
+font pango:JetBrains Mono Medium 10.5
+
 include /etc/sway/config-vars.d/*
 
 ### Output configuration
