@@ -2,7 +2,8 @@
 
 * {
     font-family: "JetBrains Mono", "Symbols Nerd Font", monospace;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
     min-height: 0;
     border: none;
     border-radius: 0;
