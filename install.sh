@@ -11,6 +11,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/dotfiles.sh"
 
 NVIM_VERSION=v0.13.0
+ROFI_VERSION=2.1.2
 
 install_neovim() {
   local arch tmp
@@ -64,17 +65,36 @@ install_icon_font() {
   echo "  installed $dir"
 }
 
+install_rofi() {
+  local dir=$HOME/repos/rofi
+  if [[ "$("$HOME/.local/bin/rofi" -version 2>/dev/null)" == "Version: $ROFI_VERSION"* ]]; then
+    echo "  ok      rofi $ROFI_VERSION"
+    return
+  fi
+  [ -d "$dir/.git" ] || git clone https://github.com/davatorium/rofi.git "$dir"
+  git -C "$dir" fetch --tags
+  git -C "$dir" checkout --quiet "$ROFI_VERSION"
+  git -C "$dir" submodule update --init --recursive
+  rm -rf "$dir/build"
+  meson setup "$dir/build" "$dir" --prefix "$HOME/.local" --buildtype release -Dxcb=disabled -Dcheck=disabled
+  ninja -C "$dir/build" install
+  echo "  installed rofi $ROFI_VERSION"
+}
+
 install_packages() {
   if ! command -v apt-get >/dev/null; then
-    echo "  apt-get not found; install fish, git, neovim $NVIM_VERSION, tree-sitter-cli, jq, ripgrep, fd and fzf yourself" >&2
+    echo "  apt-get not found; install fish, git, neovim $NVIM_VERSION, rofi $ROFI_VERSION, tree-sitter-cli, jq, ripgrep, fd and fzf yourself" >&2
     return
   fi
   sudo apt-get update
   sudo apt-get install -y fish git jq ripgrep fd-find fzf curl unzip xz-utils fontconfig build-essential python3-venv wl-clipboard gettext-base \
-    sway swaylock swayidle waybar wofi foot grim slurp brightnessctl wireplumber pavucontrol htop fonts-jetbrains-mono fonts-font-awesome
+    sway swaylock swayidle waybar foot grim slurp brightnessctl wireplumber pavucontrol htop fonts-jetbrains-mono fonts-font-awesome \
+    meson ninja-build pkg-config flex bison libglib2.0-dev libpango1.0-dev libcairo2-dev libgdk-pixbuf-2.0-dev \
+    libxkbcommon-dev libwayland-dev wayland-protocols librsvg2-common
   install_neovim
   install_tree_sitter
   install_icon_font
+  install_rofi
   command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
   [ "$(basename "${SHELL:-}")" = fish ] || echo "  run 'chsh -s $(command -v fish)' to make fish your login shell"
 }

@@ -1,0 +1,11 @@
+* {
+    theme-bg: #${bg};
+    theme-surface: #${surface};
+    theme-muted: #${muted};
+    theme-text: #${text};
+    theme-strong: #${strong};
+    theme-focus: #${focus};
+    theme-on-focus: #${on_focus};
+    theme-alert: #${alert};
+    theme-on-alert: #${on_alert};
+}

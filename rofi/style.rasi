@@ -1,0 +1,106 @@
+@import "~/.config/theme/rofi.rasi"
+
+* {
+    font: "JetBrains Mono Medium 11";
+    background-color: transparent;
+    text-color: @theme-text;
+}
+
+window {
+    width: 640px;
+    padding: 12px;
+    border: 1px;
+    border-color: @theme-surface;
+    border-radius: 14px;
+    background-color: @theme-bg;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ inputbar, message, listview, mode-switcher ];
+}
+
+inputbar {
+    spacing: 12px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background-color: @theme-surface;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @theme-focus;
+}
+
+entry {
+    text-color: @theme-strong;
+    placeholder: "Search";
+    placeholder-color: @theme-muted;
+}
+
+message {
+    padding: 0 14px;
+}
+
+error-message {
+    padding: 14px;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 4px;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element {
+    spacing: 12px;
+    padding: 8px 14px;
+    border-radius: 11px;
+}
+
+element selected {
+    background-color: @theme-focus;
+}
+
+element selected urgent {
+    background-color: @theme-alert;
+}
+
+element-icon {
+    size: 24px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: @theme-text;
+    vertical-align: 0.5;
+}
+
+element-text urgent {
+    text-color: @theme-alert;
+}
+
+element-text selected {
+    text-color: @theme-on-focus;
+}
+
+element-text selected urgent {
+    text-color: @theme-on-alert;
+}
+
+mode-switcher {
+    spacing: 4px;
+}
+
+button {
+    padding: 6px;
+    border-radius: 11px;
+    text-color: @theme-muted;
+}
+
+button selected {
+    text-color: @theme-strong;
+    background-color: @theme-surface;
+}

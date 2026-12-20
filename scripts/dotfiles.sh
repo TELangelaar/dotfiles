@@ -13,6 +13,7 @@ LINKS=(
   "sway|$HOME/.config/sway"
   "waybar|$HOME/.config/waybar"
   "foot|$HOME/.config/foot"
+  "rofi|$HOME/.config/rofi"
   "fontconfig|$HOME/.config/fontconfig"
   "theme/theme|$HOME/.local/bin/theme"
   "claude/CLAUDE.md|$HOME/.claude/CLAUDE.md"

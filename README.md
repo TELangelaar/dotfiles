@@ -1,6 +1,6 @@
 # dotfiles
 
-Configs for PowerShell + Windows Terminal + oh-my-posh (Windows), fish, sway, waybar and foot (Linux), Neovim, git and Claude Code.
+Configs for PowerShell + Windows Terminal + oh-my-posh (Windows), fish, sway, waybar, rofi and foot (Linux), Neovim, git and Claude Code.
 
 ## Install
 
@@ -13,7 +13,7 @@ Configs for PowerShell + Windows Terminal + oh-my-posh (Windows), fish, sway, wa
 ```sh
 # Linux
 ./install.sh              # link dotfiles
-./install.sh --packages   # also install the tools (apt, plus Neovim and tree-sitter from GitHub)
+./install.sh --packages   # also install the tools (apt, plus Neovim, tree-sitter and rofi from GitHub)
 ```
 
 The install scripts are safe to re-run. Anything already at a target path is moved to `<name>.dotfiles-bak`.
@@ -55,7 +55,7 @@ Only symlinks that point into this repo are removed.
 | `nvim/`                                | `%LOCALAPPDATA%\nvim`                                            | `~/.config/nvim`                         |
 | `git/.gitconfig`, `git/ignore`         | `~/.gitconfig`, `~/.config/git/ignore`                           | same                                     |
 | `git/windows.gitconfig` / `linux.gitconfig` | `~/.config/git/os.gitconfig`                                | same                                     |
-| `sway/`, `waybar/`, `foot/`, `fontconfig/` | –                                                                | `~/.config/…`                            |
+| `sway/`, `waybar/`, `rofi/`, `foot/`, `fontconfig/` | –                                                                | `~/.config/…`                            |
 | `theme/theme`                          | –                                                                | `~/.local/bin/theme`                     |
 | `claude/CLAUDE.md`                     | `~/.claude/CLAUDE.md`                                            | same                                     |
 | `claude/statusline-command.ps1` / `.sh` | `~/.claude/`                                                    | `~/.claude/`                             |
@@ -85,6 +85,10 @@ bar {
 ```
 
 The CPU temperature path in `modules.jsonc` is for an AMD Zen desktop; on other hardware, point `hwmon-path-abs` at the right sensor under `/sys/class/hwmon`.
+
+## Rofi (Linux)
+
+Debian 13 only packages an X11 version of rofi, so `install.sh --packages` builds a Wayland-only one from `~/repos/rofi` into `~/.local`. To update it, change `ROFI_VERSION` in `install.sh` and run that again. `rofi/style.rasi` holds the layout; the colors come from the theme.
 
 ## Theme (Linux)
 
