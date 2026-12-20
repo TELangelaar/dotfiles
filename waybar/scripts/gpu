@@ -4,4 +4,4 @@ command -v nvidia-smi >/dev/null || exit 0
 IFS=', ' read -r temp usage used total < <(nvidia-smi --query-gpu=temperature.gpu,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits)
 state=''
 if [ "$temp" -ge 85 ]; then state=critical; elif [ "$temp" -ge 75 ]; then state=warning; fi
-printf '{"text":"%s°","tooltip":"GPU %s%%\\n%s / %s MiB","class":"%s"}\n' "$temp" "$usage" "$used" "$total" "$state"
+printf '{"text":"%s%% | %s°","tooltip":"GPU %s%%\\n%s / %s MiB","class":"%s"}\n' "$usage" "$temp" "$usage" "$used" "$total" "$state"

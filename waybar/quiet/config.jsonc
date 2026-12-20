@@ -35,11 +35,10 @@
             "transition-left-to-right": false
         },
         "modules": [
-            "temperature",
+            "custom/cpu",
             "custom/disks",
             "memory",
-            "custom/gpu",
-            "cpu"
+            "custom/gpu"
         ]
     },
     "sway/workspaces": {

@@ -42,8 +42,7 @@ window#waybar {
     background: @theme_alert;
 }
 
-#cpu,
-#temperature,
+#custom-cpu,
 #custom-gpu,
 #memory,
 #custom-disks,

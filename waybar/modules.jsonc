@@ -11,13 +11,11 @@
         "tooltip-format-wifi": "{essid} {signalStrength}%\n{ifname}: {ipaddr}/{cidr}",
         "interval": 5
     },
-    "cpu": {
+    "custom/cpu": {
+        "exec": "~/.config/waybar/scripts/cpu",
+        "return-type": "json",
         "interval": 5,
-        "format": "<span alpha='60%' size='large'>󰻠</span> {usage}%",
-        "states": {
-            "warning": 80,
-            "critical": 95
-        },
+        "format": "<span alpha='60%' size='large'>󰻠</span> {}",
         "on-click": "foot htop"
     },
     "memory": {
@@ -28,15 +26,6 @@
             "warning": 80,
             "critical": 92
         }
-    },
-    "temperature": {
-        "interval": 5,
-        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
-        "input-filename": "temp1_input",
-        "warning-threshold": 75,
-        "critical-threshold": 88,
-        "format": "<span alpha='60%' size='large'>󰔏</span> {temperatureC}°",
-        "tooltip-format": "CPU {temperatureC}°C"
     },
     "custom/gpu": {
         "exec": "~/.config/waybar/scripts/gpu",

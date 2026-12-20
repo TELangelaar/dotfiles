@@ -30,8 +30,7 @@ window#waybar {
 }
 
 #mode,
-#cpu,
-#temperature,
+#custom-cpu,
 #custom-gpu,
 #memory,
 #custom-disks,

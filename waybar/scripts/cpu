@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+import json
+import time
+from pathlib import Path
+
+SENSOR = "/sys/devices/pci0000:00/0000:00:18.3/hwmon"
+
+
+def sample():
+    cores = {}
+    for line in Path("/proc/stat").read_text().splitlines():
+        if line.startswith("cpu"):
+            name, *fields = line.split()
+            times = [int(field) for field in fields[:8]]
+            cores[name] = (sum(times), times[3] + times[4])
+    return cores
+
+
+def usage(before, after):
+    total, idle = after[0] - before[0], after[1] - before[1]
+    return round(100 * (total - idle) / total) if total > 0 else 0
+
+
+first = sample()
+time.sleep(1)
+second = sample()
+loads = {name: usage(first[name], second[name]) for name in second if name in first}
+load = loads.pop("cpu")
+temp = int(next(Path(SENSOR).glob("hwmon*/temp1_input")).read_text()) // 1000
+
+state = ""
+if load >= 95 or temp >= 88:
+    state = "critical"
+elif load >= 80 or temp >= 75:
+    state = "warning"
+
+lines = [f"CPU {load}%  {temp}°C"]
+lines += [f"Core {name.removeprefix('cpu')}: {percent}%" for name, percent in loads.items()]
+print(json.dumps({"text": f"{load}% | {temp}°", "tooltip": "\n".join(lines), "class": state}))
